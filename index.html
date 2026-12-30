@@ -368,7 +368,7 @@ function ensureAnalyticsPlayerId(){
 function analyticsEnabled(){return location.protocol==='https:'&&/^G-[A-Z0-9]+$/i.test(String(ANALYTICS_ID||'').trim())}
 function trackAnalytics(eventName,params={}){
  if(v84Test||!analyticsEnabled()||typeof window.gtag!=='function')return;
- try{window.gtag('event',eventName,{player_id:ensureAnalyticsPlayerId(),game_id:'aibakun',game_name:'愛馬くん',...params})}catch(_){ }
+ try{window.gtag('event',eventName,{player_id:ensureAnalyticsPlayerId(),game_id:'aibakun',game_name:'愛馬くん',...params});if(eventName==='new_game_started'||eventName==='continue_game'){try{if(location.protocol==='https:'&&location.hostname==='akrrx7-lgtm.github.io'&&!window['ga-disable-G-PD1WJ5QZM0'])window.gtag('event','els_game_play',{send_to:'G-PD1WJ5QZM0',game_name:"愛馬くん",game_id:"aibakun",game_category:"メインゲーム",play_action:eventName==='new_game_started'?'start':'resume'})}catch(_){}}}catch(_){ }
 }
 function initAnalytics(){
  if(!analyticsEnabled()||window.__soutenDerbyAnalyticsReady)return;
